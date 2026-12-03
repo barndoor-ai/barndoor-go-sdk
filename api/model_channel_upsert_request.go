@@ -35,7 +35,7 @@ type ChannelUpsertRequest struct {
 	Label NullableString `json:"label,omitempty"`
 	// Slack channel id (not its name) for `type: slack`; the organization's Slack app must already be installed. Also the channel's natural identity. Forbidden on every other type.
 	SlackChannelId NullableString `json:"slack_channel_id,omitempty"`
-	// Microsoft Teams Workflows incoming-webhook URL for `type: teams`. Write-only: it is stored as a secret and never returned by any endpoint — reads expose only `has_workflow_url`. Required on create, optional on edit-by-id (omit to keep the stored URL). Must be `https`, resolve to a public address, and sit on the Power Automate host allowlist. Forbidden on every other type.
+	// Microsoft Teams Workflows incoming-webhook URL for `type: teams`. Write-only: it is stored as a secret and never returned by any endpoint — reads expose only `has_workflow_url`. Required on create, optional on edit-by-id (omit to keep the stored URL). Must be `https`, have a host, and every address it resolves to must be public; there is no host allowlist because Teams Workflows URLs live on several Microsoft hosts. Forbidden on every other type.
 	TeamsWorkflowUrl NullableString `json:"teams_workflow_url,omitempty"`
 	// The complete set of alert types to deliver to this channel. **Replaces** the channel's existing set — an omitted or empty list unsubscribes it from everything. At most one entry per alert type; duplicates are a `422`.
 	Subscriptions []ChannelSubscriptionInput `json:"subscriptions,omitempty"`

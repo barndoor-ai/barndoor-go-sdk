@@ -21,7 +21,7 @@ var _ MappedNullable = &DirectoryCredentialModes{}
 
 // DirectoryCredentialModes The OAuth credential modes a new server from this directory can use, for the calling organization.
 type DirectoryCredentialModes struct {
-	// The mode server create selects with `credential_mode: auto`: `cimd` when the provider accepts Barndoor's client ID metadata document, else `dcr` when it has a registration endpoint, else `manual`. Depends on the organization's rollout of the metadata document, so it can differ between organizations for the same directory.
+	// The mode server create selects with `credential_mode: auto`: `cimd` when the provider accepts Barndoor's client ID metadata document, else `dcr` when it has a registration endpoint, else `manual`.
 	Automatic string `json:"automatic"`
 	// Barndoor's managed OAuth client can be requested with `credential_mode: managed`.
 	Managed bool `json:"managed"`
