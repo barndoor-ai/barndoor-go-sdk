@@ -4515,9 +4515,10 @@ paths:
                 $ref: '#/components/schemas/DlpErrorResponse'
         '409':
           description: An `ACTIVE` policy's server already belongs to another policy
-            (`mcp_server_already_assigned`), the name is taken, or `status` was sent
-            while policy drafts and lifecycle are not enabled for the organization
-            (`policies_v2_not_enabled`)
+            (`mcp_server_already_assigned`), a listed MCP server was deleted or isn't
+            registered in the organization (`restore_servers_unavailable`), the name
+            is taken, or `status` was sent while policy drafts and lifecycle are not
+            enabled for the organization (`policies_v2_not_enabled`)
           content:
             application/json:
               schema:
@@ -4534,7 +4535,8 @@ paths:
                 $ref: '#/components/schemas/DlpErrorResponse'
         '503':
           description: Selected agents could not be checked against the agent directory
-            (no `code`); retry
+            (no `code`), or the registry server lookup failed (`dependency_unavailable`);
+            retry
           content:
             application/json:
               schema:
@@ -4637,7 +4639,8 @@ paths:
             (`mcp_server_already_assigned`), or the name is taken; or, with `status`:
             `policies_v2_not_enabled` (policy drafts and lifecycle are not enabled
             for the organization), `invalid_status_transition`, `restore_servers_unavailable`,
-            `invalid_policy_rules`; or, editing content, `policy_archived`'
+            `invalid_policy_rules`; or, editing content, `policy_archived`, or `restore_servers_unavailable`
+            when the update adds a deleted or unregistered MCP server'
           content:
             application/json:
               schema:
@@ -4651,8 +4654,8 @@ paths:
                 $ref: '#/components/schemas/DlpErrorResponse'
         '503':
           description: Selected agents could not be checked against the agent directory
-            (no `code`), or, when activating, the registry could not be read (`dependency_unavailable`);
-            retry
+            (no `code`), or, when activating or when an update adds servers, the registry
+            could not be read (`dependency_unavailable`); retry
           content:
             application/json:
               schema:
