@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: Barndoor.ai Public API
   description: Unified public API specification for Barndoor.ai platform
-  version: 2.47.0
+  version: 2.48.0
 paths:
   /api/registry/v1/servers:
     get:
@@ -17536,6 +17536,11 @@ components:
           anyOf:
           - $ref: '#/components/schemas/ConnectionHealth'
           - type: 'null'
+        connected_account_email:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Connected Account Email
         url:
           anyOf:
           - type: string
@@ -17629,6 +17634,7 @@ components:
       - connection_error_reason
       - connection_error_detail
       - connection_health
+      - connected_account_email
       - url
       - proxy_url
       - can_manage_policies
@@ -17806,6 +17812,11 @@ components:
           anyOf:
           - $ref: '#/components/schemas/ConnectionHealth'
           - type: 'null'
+        connected_account_email:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Connected Account Email
         url:
           anyOf:
           - type: string
@@ -17906,6 +17917,7 @@ components:
       - connection_error_reason
       - connection_error_detail
       - connection_health
+      - connected_account_email
       - url
       - proxy_url
       - can_manage_policies
