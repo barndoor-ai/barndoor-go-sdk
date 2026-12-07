@@ -20,7 +20,7 @@ import (
 // checks if the ChannelResponse type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ChannelResponse{}
 
-// ChannelResponse A channel and its subscriptions. Secrets (webhook signing secret, slack bot token) live in OpenBao and are never surfaced here except as a one-time reveal via ``signing_secret``, populated only on the response to the request that just generated it (webhook create or regenerate); slack channels expose only the non-secret ``label`` + ``slack_channel_id``.
+// ChannelResponse A channel and its subscriptions. Secrets (webhook signing secret, slack bot token) live in the secret store and are never surfaced here except as a one-time reveal via ``signing_secret``, populated only on the response to the request that just generated it (webhook create or regenerate); slack channels expose only the non-secret ``label`` + ``slack_channel_id``.
 type ChannelResponse struct {
 	// Server-assigned channel id. Stable across updates; pass it as `id` to edit by id.
 	Id string `json:"id"`

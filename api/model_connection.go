@@ -20,7 +20,7 @@ import (
 // checks if the Connection type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Connection{}
 
-// Connection Every column of `llm_gw.connections`, plus one derived field.  Serialized straight to the admin API — there is no separate response type, which is safe because no column here holds key material. `secret_path` is a pointer into OpenBao; `key_last4` is four characters of a tail (BCP-3821).
+// Connection Every column of `llm_gw.connections`, plus one derived field.  Serialized straight to the admin API — there is no separate response type, which is safe because no column here holds key material. `secret_path` is a pointer into the secret store; `key_last4` is four characters of a tail (BCP-3821).
 type Connection struct {
 	CreatedByEmail NullableString `json:"created_by_email,omitempty"`
 	CreatedByName NullableString `json:"created_by_name,omitempty"`
