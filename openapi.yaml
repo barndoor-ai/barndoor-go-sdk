@@ -11561,15 +11561,14 @@ components:
             $ref: '#/components/schemas/CustomDetectionTypeResponse'
     DefaultModelAccess:
       type: string
-      description: "Org-wide posture for model access (BCP-3887).\n\nAnswers \"what\
-        \ happens to a route that no applicable policy mentions?\" \u2014\ndistinct\
-        \ from the policies themselves, which answer \"who may use what\".\n\n[`Allow`](Self::Allow)\
-        \ is the historical behaviour and the `Default`. That\ndefault is not cosmetic:\
-        \ `governance_config` holds a row only for orgs that\nhave already changed\
-        \ some governance setting, so [`GovernanceConfigDb::get`]\nreturns `GovernanceConfig::default()`\
-        \ for most orgs and this enum decides\ntheir posture. It must agree with the\
-        \ column default in\n`V70__default_model_access.sql`; `default_matches_column_default`\
-        \ pins that."
+      description: 'Organization-wide model access posture.
+
+
+        Always `deny`: a model or route is usable only when an applicable
+
+        allowlist model access policy grants it. `allow` is a retired value that
+
+        the API rejects. Requests may omit this field; an omitted value means `deny`.'
       enum:
       - allow
       - deny

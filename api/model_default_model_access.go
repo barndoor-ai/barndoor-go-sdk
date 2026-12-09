@@ -15,7 +15,7 @@ import (
 	"fmt"
 )
 
-// DefaultModelAccess Org-wide posture for model access (BCP-3887).  Answers \"what happens to a route that no applicable policy mentions?\" — distinct from the policies themselves, which answer \"who may use what\".  [`Allow`](Self::Allow) is the historical behaviour and the `Default`. That default is not cosmetic: `governance_config` holds a row only for orgs that have already changed some governance setting, so [`GovernanceConfigDb::get`] returns `GovernanceConfig::default()` for most orgs and this enum decides their posture. It must agree with the column default in `V70__default_model_access.sql`; `default_matches_column_default` pins that.
+// DefaultModelAccess Organization-wide model access posture.  Always `deny`: a model or route is usable only when an applicable allowlist model access policy grants it. `allow` is a retired value that the API rejects. Requests may omit this field; an omitted value means `deny`.
 type DefaultModelAccess string
 
 // List of DefaultModelAccess
