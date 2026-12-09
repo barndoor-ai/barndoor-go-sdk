@@ -21,7 +21,7 @@ var _ MappedNullable = &OrgConfigResponse{}
 
 // OrgConfigResponse struct for OrgConfigResponse
 type OrgConfigResponse struct {
-	// Org default for tables no catalog-aware SQL rule covers. Absent when never set, which means `allow`.
+	// Org default for tables no catalog-aware SQL rule covers. Absent when never set, which means `block`.
 	CatalogUnlistedTableAction NullableString `json:"catalog_unlisted_table_action,omitempty"`
 	CreatedAt string `json:"created_at"`
 	Enabled bool `json:"enabled"`

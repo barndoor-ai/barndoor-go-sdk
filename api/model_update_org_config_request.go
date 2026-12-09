@@ -19,7 +19,7 @@ var _ MappedNullable = &UpdateOrgConfigRequest{}
 
 // UpdateOrgConfigRequest struct for UpdateOrgConfigRequest
 type UpdateOrgConfigRequest struct {
-	// Org default for tables no catalog-aware SQL rule covers: `allow`, `block` or `observe`. Omit (or send `null`) to keep the stored value; once set it cannot be cleared, so set `allow` to undo it. Ignored unless the catalog SQL controls feature is enabled for the organization.
+	// Org default for tables no catalog-aware SQL rule covers: `allow`, `block` or `observe`. Omit (or send `null`) to keep the stored value; once set it cannot be cleared, so set `block` to return to the default. Ignored unless the catalog SQL controls feature is enabled for the organization.
 	CatalogUnlistedTableAction NullableString `json:"catalog_unlisted_table_action,omitempty"`
 	Enabled NullableBool `json:"enabled,omitempty"`
 	GlobalDryRun NullableBool `json:"global_dry_run,omitempty"`

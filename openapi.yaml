@@ -15100,7 +15100,7 @@ components:
           - string
           - 'null'
           description: Org default for tables no catalog-aware SQL rule covers. Absent
-            when never set, which means `allow`.
+            when never set, which means `block`.
         created_at:
           type: string
         enabled:
@@ -18778,8 +18778,8 @@ components:
           - 'null'
           description: 'Org default for tables no catalog-aware SQL rule covers: `allow`,
             `block` or `observe`. Omit (or send `null`) to keep the stored value;
-            once set it cannot be cleared, so set `allow` to undo it. Ignored unless
-            the catalog SQL controls feature is enabled for the organization.'
+            once set it cannot be cleared, so set `block` to return to the default.
+            Ignored unless the catalog SQL controls feature is enabled for the organization.'
         enabled:
           type:
           - boolean
