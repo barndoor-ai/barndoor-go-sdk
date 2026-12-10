@@ -20,7 +20,7 @@ var _ MappedNullable = &UpdatePricingRequest{}
 
 // UpdatePricingRequest struct for UpdatePricingRequest
 type UpdatePricingRequest struct {
-	// Update prompt-cache rates. Same NULL semantics as `CreatePricingRequest`: omitted = leave existing value alone; JSON `null` = explicitly clear the override.
+	// Update prompt-cache rates. Omitted = leave the existing value alone; JSON `null` = store no rate, so those tokens bill at the input rate (see `CreatePricingRequest`).
 	CacheReadCostPerMillionTokens NullableFloat64 `json:"cache_read_cost_per_million_tokens,omitempty"`
 	CacheWriteCostPerMillionTokens NullableFloat64 `json:"cache_write_cost_per_million_tokens,omitempty"`
 	ChangeReason NullableString `json:"change_reason,omitempty"`

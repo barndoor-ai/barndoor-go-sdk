@@ -22,7 +22,7 @@ var _ MappedNullable = &CreatePricingRequest{}
 
 // CreatePricingRequest struct for CreatePricingRequest
 type CreatePricingRequest struct {
-	// Per-million-tokens rate billed for prompt-cache reads. Omit to inherit the Barndoor default (or leave NULL if the default has none, in which case the cost calculator falls back to the full input rate). Storing NULL preserves the \"no override\" semantics so a future seeder update can repopulate the default rate without the org row blocking it.
+	// Per-million-tokens rate billed for prompt-cache reads. Omit it (or send null) to store no rate: cache reads on this price then bill at its full input rate. An omitted rate does not inherit the Barndoor default, because this price, not the default, is the one that matches. To keep Barndoor's cache rate, send it. Barndoor's rates replace the stored value only for an `auto` price (background sync) or a `tracking` price (when an admin syncs it); a `pinned` price keeps it.
 	CacheReadCostPerMillionTokens NullableFloat64 `json:"cache_read_cost_per_million_tokens,omitempty"`
 	// Per-million-tokens rate billed for the cache-creation premium that Anthropic-family models charge on the request that populates the prompt cache. Same NULL semantics as `cache_read_cost`.
 	CacheWriteCostPerMillionTokens NullableFloat64 `json:"cache_write_cost_per_million_tokens,omitempty"`

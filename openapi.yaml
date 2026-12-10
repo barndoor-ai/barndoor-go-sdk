@@ -11057,17 +11057,21 @@ components:
           - 'null'
           format: double
           description: 'Per-million-tokens rate billed for prompt-cache reads. Omit
-            to
+            it (or
 
-            inherit the Barndoor default (or leave NULL if the default has
+            send null) to store no rate: cache reads on this price then bill at
 
-            none, in which case the cost calculator falls back to the full
+            its full input rate. An omitted rate does not inherit the Barndoor
 
-            input rate). Storing NULL preserves the "no override" semantics
+            default, because this price, not the default, is the one that
 
-            so a future seeder update can repopulate the default rate without
+            matches. To keep Barndoor''s cache rate, send it. Barndoor''s rates
 
-            the org row blocking it.'
+            replace the stored value only for an `auto` price (background sync)
+
+            or a `tracking` price (when an admin syncs it); a `pinned` price
+
+            keeps it.'
         cache_write_cost_per_million_tokens:
           type:
           - number
@@ -18854,11 +18858,12 @@ components:
           - number
           - 'null'
           format: double
-          description: 'Update prompt-cache rates. Same NULL semantics as
+          description: 'Update prompt-cache rates. Omitted = leave the existing value
+            alone;
 
-            `CreatePricingRequest`: omitted = leave existing value alone;
+            JSON `null` = store no rate, so those tokens bill at the input rate
 
-            JSON `null` = explicitly clear the override.'
+            (see `CreatePricingRequest`).'
         cache_write_cost_per_million_tokens:
           type:
           - number
