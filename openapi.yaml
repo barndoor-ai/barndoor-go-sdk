@@ -16306,7 +16306,13 @@ components:
       - mcp
       - sse
       title: Protocol
-      description: Protocol enum for MCP server communication.
+      description: 'Transport the platform uses to reach an MCP server.
+
+
+        `mcp` is Streamable HTTP.
+
+        `sse` is the retired legacy HTTP+SSE transport (BCP-6564): existing entries
+        still read, but no entry can be created or updated with it.'
     Provider:
       allOf:
       - $ref: '#/components/schemas/ChangeAttribution'

@@ -15,7 +15,7 @@ import (
 	"fmt"
 )
 
-// Protocol Protocol enum for MCP server communication.
+// Protocol Transport the platform uses to reach an MCP server.  `mcp` is Streamable HTTP. `sse` is the retired legacy HTTP+SSE transport (BCP-6564): existing entries still read, but no entry can be created or updated with it.
 type Protocol string
 
 // List of Protocol
