@@ -7,12 +7,15 @@ api_registry.go
 api_system_management.go
 client.go
 configuration.go
+model_access_principal.go
+model_access_scope.go
 model_add_organization_domain_request.go
 model_add_route_group_members_request.go
 model_admin_model_pricing.go
 model_affected_policies_response.go
 model_affected_policy_preview.go
 model_agent_policy_counts.go
+model_agent_ref.go
 model_agent_runtime_capabilities.go
 model_agent_runtime_profile.go
 model_agent_scope_json.go
@@ -149,6 +152,8 @@ model_google_dlp_connection_response.go
 model_google_impersonation_config_response.go
 model_google_impersonation_validation_response.go
 model_governance_config.go
+model_group_membership_ref.go
+model_group_response.go
 model_guardrail_policy_ref.go
 model_http_validation_error.go
 model_id_list_response.go
@@ -223,10 +228,12 @@ model_paginated_response_allow_list_entry_response_items_inner.go
 model_pagination_meta.go
 model_pagination_response_application_directory_response_.go
 model_pagination_response_application_response_.go
+model_pagination_response_group_response_.go
 model_pagination_response_mcp_server_directory_read_with_servers_.go
 model_pagination_response_policy_impact_summary_.go
 model_pagination_response_policy_revision_summary_.go
 model_pagination_response_policy_summary_.go
+model_pagination_response_public_user_response_.go
 model_pagination_response_server_list_response_.go
 model_policy_attribution_response.go
 model_policy_detail.go
@@ -249,6 +256,7 @@ model_posture.go
 model_pricing_change_source.go
 model_pricing_rule_summary.go
 model_pricing_sync_mode.go
+model_principal_access_response.go
 model_principal_json.go
 model_principal_scope_json.go
 model_profile_guardrail_finding.go
@@ -261,6 +269,8 @@ model_provider_connection_response_one_of_2.go
 model_provider_connection_response_one_of_3.go
 model_provider_connection_response_one_of_4.go
 model_provider_connection_response_one_of_5.go
+model_public_user_detail_response.go
+model_public_user_response.go
 model_publish_blocker.go
 model_put_client_settings_request.go
 model_put_mcp_baseline_policy_request.go
@@ -292,6 +302,7 @@ model_rule_conflict.go
 model_runtime.go
 model_scope_json.go
 model_scope_type.go
+model_server_access.go
 model_server_connection_response.go
 model_server_connection_status.go
 model_server_list_response.go
@@ -308,6 +319,7 @@ model_test_finding_response.go
 model_test_process_text_request.go
 model_test_process_text_response.go
 model_tokenization_connection_response.go
+model_tool_access.go
 model_traffic_type.go
 model_update_budget_request.go
 model_update_connection_request.go
