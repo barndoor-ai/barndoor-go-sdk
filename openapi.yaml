@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: Barndoor.ai Public API
   description: Unified public API specification for Barndoor.ai platform
-  version: 2.51.0
+  version: 2.52.0
 paths:
   /api/registry/v1/servers:
     get:
@@ -12332,6 +12332,21 @@ components:
 
             Null when the route has none, or when its fallback does not serve (switched
             off, or its provider or model is off): that route is in `warnings`.'
+    DeletedMcpServerResponse:
+      type: object
+      description: An MCP server a policy still lists after the server was deleted.
+      required:
+      - id
+      properties:
+        id:
+          type: string
+          description: The server's id, as it appears in `mcp_server_ids`.
+        name:
+          type:
+          - string
+          - 'null'
+          description: The name the registry kept for a soft-deleted server; `null`
+            once the server was purged.
     DeletedResponse:
       type: object
       description: "The acknowledgement every admin `DELETE` returns.\n\nShared by\
@@ -14926,6 +14941,18 @@ components:
           type: string
         created_by:
           type: string
+        deleted_mcp_servers:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/DeletedMcpServerResponse'
+          description: The entries of `mcp_server_ids` that were deleted (or are not
+            in this organization), each with the name the registry kept for it. A
+            policy that is not `ACTIVE` keeps a server after it is deleted, so it
+            still shows what the policy covered; it covers nothing for that server,
+            and activation drops it. Always empty for an `ACTIVE` policy, which holds
+            only live servers. `null` when the registry could not be read.
         id:
           type: string
         is_baseline:
