@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: Barndoor.ai Public API
   description: Unified public API specification for Barndoor.ai platform
-  version: 2.52.0
+  version: 2.52.1
 paths:
   /api/registry/v1/servers:
     get:
@@ -4573,8 +4573,13 @@ paths:
         '409':
           description: A rule's `rule_id` that is not one of this policy's rules (where
             rule ids are enabled for the organization); target-resource lookup metadata
-            that is unavailable, incomplete, or invalid; or (when catalog SQL controls
-            are enabled for the organization) a rule's `dry_run` that is not a boolean
+            that is unavailable, incomplete, or invalid; a rule naming an `@mcp.*`
+            signal (its `signal_path` or a condition's `path`) that no tool on the
+            server publishes, or that cannot be checked because the tool catalog is
+            unavailable (except a target-resource or typed rule's own signal, which
+            then falls back to the lookup recipe stored for it); or (when catalog
+            SQL controls are enabled for the organization) a rule's `dry_run` that
+            is not a boolean
           content:
             application/json:
               schema:
@@ -4680,8 +4685,13 @@ paths:
         '409':
           description: A rule's `rule_id` that is not one of this policy's rules (where
             rule ids are enabled for the organization); target-resource lookup metadata
-            that is unavailable, incomplete, or invalid; or (when catalog SQL controls
-            are enabled for the organization) a rule's `dry_run` that is not a boolean
+            that is unavailable, incomplete, or invalid; a rule naming an `@mcp.*`
+            signal (its `signal_path` or a condition's `path`) that no tool on the
+            server publishes, or that cannot be checked because the tool catalog is
+            unavailable (except a target-resource or typed rule's own signal, which
+            then falls back to the lookup recipe stored for it); or (when catalog
+            SQL controls are enabled for the organization) a rule's `dry_run` that
+            is not a boolean
           content:
             application/json:
               schema:
@@ -5101,8 +5111,10 @@ paths:
             (`mcp_server_already_assigned`), or the name is taken; or, with `status`:
             `policies_v2_not_enabled` (policy drafts and lifecycle are not enabled
             for the organization), `invalid_status_transition`, `restore_servers_unavailable`,
-            `invalid_policy_rules`; or, editing content, `policy_archived`, or `restore_servers_unavailable`
-            when the update adds a deleted or unregistered MCP server'
+            `activation_rules_unavailable` (every rule named only groups that no longer
+            exist), `invalid_policy_rules`; or, editing content, `policy_archived`,
+            or `restore_servers_unavailable` when the update adds a deleted or unregistered
+            MCP server'
           content:
             application/json:
               schema:
@@ -12656,9 +12668,13 @@ components:
 
             `UPDATED`, `STATUS_CHANGED`, `SERVER_REMOVED` (the registry deleted a
 
-            server the policy listed) or `PROFILE_REMOVED` (a Protection Profile its
+            server the policy listed), `PROFILE_REMOVED` (a Protection Profile its
 
-            rules used was deleted).'
+            rules used was deleted), `AGENT_REMOVED` (the registry deleted an AI
+
+            agent its rules named) or `PRINCIPAL_REMOVED` (an IdP group its rules
+
+            named was deleted).'
         changes:
           type:
           - array
@@ -12679,7 +12695,8 @@ components:
           description: 'The user a system cascade acted for, an identifier; `null`
             unless a
 
-            system cascade (a server or Protection Profile delete) wrote the
+            system cascade (a server, agent, group or Protection Profile delete) wrote
+            the
 
             revision on a user''s behalf. When set, `revised_by` is the cascade
 
@@ -12704,8 +12721,9 @@ components:
           description: 'Who saved the revision: the administrator. For a system-cascade
             revision
 
-            (`triggered_by` `REGISTRY_SERVER_DELETED` or `PROFILE_DELETED`) it is
-            the
+            (`triggered_by` `REGISTRY_SERVER_DELETED`, `REGISTRY_AGENT_DELETED`,
+
+            `GROUP_DELETED` or `PROFILE_DELETED`) it is the
 
             cascade system actor `00000000-0000-0000-0000-000000001686`; `null` for
             a
@@ -12735,7 +12753,9 @@ components:
           description: 'What caused the revision: `ADMIN` (an administrator''s save
             through the
 
-            API), `REGISTRY_SERVER_DELETED`, `PROFILE_DELETED` or `SYSTEM`.'
+            API), `REGISTRY_SERVER_DELETED`, `REGISTRY_AGENT_DELETED`, `GROUP_DELETED`,
+
+            `PROFILE_DELETED` or `SYSTEM`.'
         version:
           type: integer
           format: int32
@@ -19485,7 +19505,15 @@ components:
 
               `restore_servers_unavailable`) or whose stored rules no longer validate
 
-              (409 `invalid_policy_rules`). The content of an `ARCHIVED` policy can''t
+              (409 `invalid_policy_rules`). Activating also removes any IdP group
+              the
+
+              rules name that no longer exists (recorded in the activation''s
+
+              revision), and refuses a non-Baseline policy that leaves no rule (409
+
+              `activation_rules_unavailable`). The content of an `ARCHIVED` policy
+              can''t
 
               be edited (409 `policy_archived`); restore it to `DRAFT` first. Sending
 
