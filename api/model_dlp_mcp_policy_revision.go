@@ -21,7 +21,7 @@ var _ MappedNullable = &DlpMcpPolicyRevision{}
 
 // DlpMcpPolicyRevision struct for DlpMcpPolicyRevision
 type DlpMcpPolicyRevision struct {
-	// The parts of the policy this revision changed, each `NAME`, `STATUS`, `SERVERS`, `RULES`, `ACTIONS`, `SCOPE`, `PROFILES` or `DRY_RUN`. `NAME`, `STATUS` and `SERVERS` are the policy's name, status and server list; `RULES` is an added or removed rule or a changed rule label or position; for an edited rule, `ACTIONS` is its action or mask format, `SCOPE` its runtime boundary, agent scope or principal scope, `PROFILES` its detection engines and `DRY_RUN` its dry-run flag.
+	// The parts of the policy this revision changed, each `AGENTS`, `MCP_SERVER`, `GROUP_ROLE`, `POLICY_RULES`, `METADATA`, `ACTIONS`, `PROFILES` or `DRY_RUN`. `METADATA` is the policy's name or status; `MCP_SERVER` its server list; `POLICY_RULES` an added or removed rule, or a changed rule label, position or runtime boundary; for an edited rule, `AGENTS` is its agent scope, `GROUP_ROLE` its principal (group or role) scope, `ACTIONS` its action or mask format, `PROFILES` its detection engines and `DRY_RUN` its dry-run flag.
 	Categories []string `json:"categories"`
 	// What produced the revision: `RECORDED` (the stored state before a write, when history had no record of it: a policy that predates history, a change by a release that did not record revisions, or a latest revision this release cannot read), `CREATED`, `UPDATED`, `STATUS_CHANGED`, `SERVER_REMOVED` (the registry deleted a server the policy listed) or `PROFILE_REMOVED` (a Protection Profile its rules used was deleted).
 	ChangeKind string `json:"change_kind"`

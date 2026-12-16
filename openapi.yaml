@@ -5216,8 +5216,11 @@ paths:
         in: query
         description: 'Comma-separated: only revisions that changed one of these categories,
 
-          each `NAME`, `STATUS`, `SERVERS`, `RULES`, `ACTIONS`, `SCOPE`, `PROFILES`
-          or `DRY_RUN`.'
+          each `AGENTS`, `MCP_SERVER`, `GROUP_ROLE`, `POLICY_RULES`, `METADATA`,
+
+          `ACTIONS`, `PROFILES` or `DRY_RUN`. Any other code is a 422
+
+          `invalid_query`.'
         required: false
         schema:
           type: string
@@ -5255,7 +5258,8 @@ paths:
                 $ref: '#/components/schemas/DlpErrorResponse'
         '422':
           description: Invalid id, a `limit` below 1 or a `cursor` below 1 (no `code`),
-            or a `limit` or `cursor` that is not a number (`invalid_query`)
+            a `limit` or `cursor` that is not a number, or a `categories` entry that
+            is not a category (`invalid_query`)
           content:
             application/json:
               schema:
@@ -12609,18 +12613,21 @@ components:
           type: array
           items:
             type: string
-          description: 'The parts of the policy this revision changed, each `NAME`,
-            `STATUS`, `SERVERS`, `RULES`, `ACTIONS`, `SCOPE`, `PROFILES` or `DRY_RUN`.
+          description: 'The parts of the policy this revision changed, each `AGENTS`,
 
-            `NAME`, `STATUS` and `SERVERS` are the policy''s name, status and server
+            `MCP_SERVER`, `GROUP_ROLE`, `POLICY_RULES`, `METADATA`, `ACTIONS`,
 
-            list; `RULES` is an added or removed rule or a changed rule label or
+            `PROFILES` or `DRY_RUN`. `METADATA` is the policy''s name or status;
 
-            position; for an edited rule, `ACTIONS` is its action or mask format,
+            `MCP_SERVER` its server list; `POLICY_RULES` an added or removed rule,
 
-            `SCOPE` its runtime boundary, agent scope or principal scope, `PROFILES`
+            or a changed rule label, position or runtime boundary; for an edited
 
-            its detection engines and `DRY_RUN` its dry-run flag.'
+            rule, `AGENTS` is its agent scope, `GROUP_ROLE` its principal (group or
+
+            role) scope, `ACTIONS` its action or mask format, `PROFILES` its
+
+            detection engines and `DRY_RUN` its dry-run flag.'
         change_kind:
           type: string
           description: 'What produced the revision: `RECORDED` (the stored state before
@@ -12708,8 +12715,8 @@ components:
           description: 'Every category changed by a revision after `from_version`
             up to
 
-            `to_version`, each `NAME`, `STATUS`, `SERVERS`, `RULES`, `ACTIONS`, `SCOPE`,
-            `PROFILES` or `DRY_RUN` (see the revision''s `categories`).'
+            `to_version`, each `AGENTS`, `MCP_SERVER`, `GROUP_ROLE`, `POLICY_RULES`,
+            `METADATA`, `ACTIONS`, `PROFILES` or `DRY_RUN` (see the revision''s `categories`).'
         changes:
           type:
           - array

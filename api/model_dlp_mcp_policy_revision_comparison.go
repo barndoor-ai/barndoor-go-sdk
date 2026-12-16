@@ -21,7 +21,7 @@ var _ MappedNullable = &DlpMcpPolicyRevisionComparison{}
 
 // DlpMcpPolicyRevisionComparison struct for DlpMcpPolicyRevisionComparison
 type DlpMcpPolicyRevisionComparison struct {
-	// Every category changed by a revision after `from_version` up to `to_version`, each `NAME`, `STATUS`, `SERVERS`, `RULES`, `ACTIONS`, `SCOPE`, `PROFILES` or `DRY_RUN` (see the revision's `categories`).
+	// Every category changed by a revision after `from_version` up to `to_version`, each `AGENTS`, `MCP_SERVER`, `GROUP_ROLE`, `POLICY_RULES`, `METADATA`, `ACTIONS`, `PROFILES` or `DRY_RUN` (see the revision's `categories`).
 	Categories []string `json:"categories"`
 	// The difference between the two versions; `null` when a snapshot could not be read.
 	Changes []map[string]interface{} `json:"changes,omitempty"`

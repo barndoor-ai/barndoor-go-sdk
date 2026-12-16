@@ -4179,7 +4179,7 @@ func (r ApiListMcpPolicyRevisionsRequest) Cursor(cursor int32) ApiListMcpPolicyR
 	return r
 }
 
-// Comma-separated: only revisions that changed one of these categories, each &#x60;NAME&#x60;, &#x60;STATUS&#x60;, &#x60;SERVERS&#x60;, &#x60;RULES&#x60;, &#x60;ACTIONS&#x60;, &#x60;SCOPE&#x60;, &#x60;PROFILES&#x60; or &#x60;DRY_RUN&#x60;.
+// Comma-separated: only revisions that changed one of these categories, each &#x60;AGENTS&#x60;, &#x60;MCP_SERVER&#x60;, &#x60;GROUP_ROLE&#x60;, &#x60;POLICY_RULES&#x60;, &#x60;METADATA&#x60;, &#x60;ACTIONS&#x60;, &#x60;PROFILES&#x60; or &#x60;DRY_RUN&#x60;. Any other code is a 422 &#x60;invalid_query&#x60;.
 func (r ApiListMcpPolicyRevisionsRequest) Categories(categories string) ApiListMcpPolicyRevisionsRequest {
 	r.categories = &categories
 	return r
