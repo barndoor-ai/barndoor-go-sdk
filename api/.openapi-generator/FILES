@@ -42,6 +42,7 @@ model_application_payload.go
 model_application_response.go
 model_application_write_confirmations_payload.go
 model_archive_pricing_response.go
+model_artifact_signature.go
 model_attention_tier.go
 model_auto_disabled_reason.go
 model_aws_bedrock_guardrails_connection_response.go
