@@ -1155,10 +1155,11 @@ func (r ApiListRolesAndGroupsRequest) Execute() (*OrganizationRolesGroupsRespons
 /*
 ListRolesAndGroups Get Organization Roles Groups
 
-Get all unique roles and groups across all users in the organization.
+Get the organization's assignable roles and its members' groups.
 
-Returns aggregated lists of all roles and groups that are assigned
-to any user in the authenticated user's organization.
+Roles are the organization's full `identity.role` set (global and
+org-owned), independent of whether any member currently holds one;
+groups are the union across the organization's members (BCP-6896).
 Only users with permission to list users can access this endpoint.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
