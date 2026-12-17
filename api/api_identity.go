@@ -2123,7 +2123,7 @@ present, so a stale FORCE-sync mapper can't keep granting admin at SSO after thi
 call changes the authoritative DB row (see
 ``GroupRoleMappingService.update_legacy_idp_config``).
 
-Requires admin or superadmin role.
+Requires the ``update`` action on the ``idp`` resource.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiUpdateIdpConfigRequest
