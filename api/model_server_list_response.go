@@ -52,7 +52,7 @@ type ServerListResponse struct {
 	McpServerServiceConnection NullableServerConnectionResponse `json:"mcp_server_service_connection"`
 	ConnectionStatus NullableServerConnectionStatus `json:"connection_status"`
 	ConnectionErrorReason NullableConnectionErrorReason `json:"connection_error_reason"`
-	// A finer cause of the connection error, within its reason, or null when there is none. It is a plain string so that values can be added without breaking clients: treat a value you do not recognize as null and fall back to the reason. `replaced_by_newer_sign_in` (reason `reauthorization_required`): another connection signed in with the same provider account, and the provider kept only the newer sign-in.
+	// A finer cause of the connection error, within its reason, or null when there is none. It is a plain string so that values can be added without breaking clients: treat a value you do not recognize as null and fall back to the reason. `replaced_by_newer_sign_in` (reason `reauthorization_required`): another connection signed in with the same provider account, and the provider kept only the newer sign-in. `sign_in_server_changed` (reason `reauthorization_required`): an administrator moved the server to a different sign-in server, which needs its own sign-in.
 	ConnectionErrorDetail NullableString `json:"connection_error_detail"`
 	ConnectionHealth NullableConnectionHealth `json:"connection_health"`
 	ConnectedAccountEmail NullableString `json:"connected_account_email"`
